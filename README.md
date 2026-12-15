@@ -1,16 +1,22 @@
 # Open Reading
 
-**Video explanations (first version):** Generate an illustrated guide from the reader toolbar with local Chinese narration, captions, chapter navigation and links back to the original. Preview the source excerpts before sending them to your configured model. Completed scripts are cached locally. See [usage and limitations](docs/video-guides.md).
-
 **Highlight a passage. Ask AI. Keep your thinking beside the text.**
 
 Open Reading is a local-first reader for **EPUB, PDF, MOBI/AZW3, FB2, DOCX, HTML, RTF, CBZ/CBR, Markdown and TXT**. Ask questions about a selected passage, follow up beside the original text, convert between PDF and EPUB, and keep books and notes on your own computer.
 
 **MIT licensed · Preview software · English / 简体中文**
 
-[中文说明](README.zh-CN.md) · [Downloads](https://github.com/gdpu11/openreading/releases) · [Known limitations](docs/known-limitations.md) · [Security](SECURITY.md) · [Privacy](PRIVACY.md)
+[中文说明](README.zh-CN.md) · [Get started](#get-started) · [Downloads](docs/native-clients.md#downloads) · [Contribute](CONTRIBUTING.md) · [Known limitations](docs/known-limitations.md) · [Security](SECURITY.md) · [Privacy](PRIVACY.md)
 
 ![Open Reading library](docs/images/library.png)
+
+## Get started
+
+1. [Choose the download for your platform](docs/native-clients.md#downloads). macOS and Windows have desktop previews; Android has a debug APK. iOS currently has a simulator build only.
+2. Open the app and import an EPUB, PDF or text file. To try it without personal documents, use the original [sample EPUB](fixtures/可靠接口.epub) or [sample Markdown](fixtures/幂等性.md). Reading, highlights and notes work without an account or model service.
+3. To ask questions about a passage, configure a model under **Settings → Models & privacy**, then follow [the AI walkthrough](#try-passage-based-ai-questions). You can also keep using it as an offline reader.
+
+**Release or source?** The downloadable `v1.6.6-preview.1` packages predate some features described below, including desktop OCR, MCP delivery and video guides. This README describes the current source; see the [release notes](https://github.com/gdpu11/openreading/releases/tag/v1.6.6-preview.1) for that package or [build from source](#build-from-source) to try newer changes.
 
 ## What it does
 
@@ -24,6 +30,7 @@ Open Reading is a local-first reader for **EPUB, PDF, MOBI/AZW3, FB2, DOCX, HTML
 - **Find and revisit ideas.** Search entire books and indexed library content; search and tag notes, review due notes, save named bookmarks and export notes with source links. See [reading improvements](docs/reading-improvements.md).
 - **Organize your library.** Covers, search, sorting, format filters, favorites and finished status. Removing a book from a library keeps its file; original-file deletion requires a separate explicit choice.
 - **Receive AI-written documents over MCP.** Connect Codex or Cursor from **Settings → MCP connections** to create and revise Markdown / TXT in your library. Updates keep previous snapshots and notes. See [MCP setup](docs/mcp.md).
+- **Generate video guides (first version).** Create an illustrated guide with local Chinese narration, captions, chapter navigation and links back to the original. Preview excerpts before sending them to your model; completed scripts are cached locally. See [usage and limitations](docs/video-guides.md).
 
 ## Try passage-based AI questions
 
@@ -88,6 +95,7 @@ For Android/iOS setup, see [native build instructions](docs/native-clients.md). 
 ## Checks
 
 ```sh
+python3 scripts/test-export-public-source.py
 npm test
 npm run build
 go vet ./...
@@ -114,7 +122,7 @@ Tests use generated fixtures and isolated temporary libraries. Live cloud tests 
 
 ## Contributing and license
 
-Bug reports and small, focused pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Bug reports and small, focused pull requests are welcome. [Report a bug](https://github.com/gdpu11/openreading/issues/new?template=bug_report.md) with the version, platform and a shareable reproduction, or read [CONTRIBUTING.md](CONTRIBUTING.md) to get started. English and Chinese reports are welcome. Report vulnerabilities [privately](SECURITY.md#reporting-a-vulnerability).
 
 Open Reading source code is licensed under [MIT](LICENSE). Dependencies retain their own licenses; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and `third-party/`.
 

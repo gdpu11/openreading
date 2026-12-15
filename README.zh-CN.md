@@ -1,18 +1,22 @@
 # Open Reading
 
-**MCP 接入：** 在 **设置 → MCP 接入** 中连接 Codex、Cursor 等客户端，将 AI 写好的 Markdown / TXT 直接送进书库，后续更新保留旧版本与阅读笔记。[查看接入说明](docs/mcp.md#中文)。
-
-**视频解说（首版）：** 在阅读器工具栏生成带本地中文旁白、字幕和图解的导览，按章节播放，随时定位原文或带着问题继续讨论。生成前可预览发送范围，完成的讲稿缓存在本机。[使用与限制](docs/video-guides.md)。
-
 **读不懂，划一下，直接问 AI。**
 
 Open Reading 是以本地为主的阅读与笔记工具，支持 **EPUB、PDF、MOBI/AZW3、FB2、DOCX、HTML、RTF、CBZ/CBR、Markdown、TXT**。选中原文就能提问，围绕这段内容继续追问，让问题、原文和自己的理解留在一起；也支持 PDF / EPUB 互转，书籍与笔记保存在自己的电脑上。
 
 **MIT 开源 · 预览版 · 中英文界面**
 
-[English](README.md) · [下载安装](https://github.com/gdpu11/openreading/releases) · [已知限制](docs/known-limitations.md) · [隐私说明](PRIVACY.md)
+[English](README.md) · [快速开始](#快速开始) · [下载安装](docs/native-clients.md#downloads) · [参与贡献](CONTRIBUTING.md) · [已知限制](docs/known-limitations.md) · [安全说明](SECURITY.md) · [隐私说明](PRIVACY.md)
 
 ![Open Reading 书库](docs/images/library.png)
+
+## 快速开始
+
+1. [按平台选择安装包](docs/native-clients.md#downloads)：macOS / Windows 提供桌面预览版，Android 提供调试 APK；iOS 当前只有模拟器构建。
+2. 打开应用，导入 EPUB、PDF 或文本文件。可以先用原创[示例 EPUB](fixtures/可靠接口.epub) 或[示例 Markdown](fixtures/幂等性.md) 体验，无需上传个人书籍。阅读、划线和笔记无需注册账号或配置模型。
+3. 想围绕原文提问时，在 **设置 → 模型与隐私** 配置模型，再按下方[划线提问步骤](#体验划线提问) 操作；也可以继续作为离线阅读器使用。
+
+**安装包与源码的区别：** 当前公开安装包 `v1.6.6-preview.1` 早于下文的一些功能，包括桌面 OCR、MCP 接入和视频解说。本文介绍主分支源码；安装包能力以[对应版本说明](https://github.com/gdpu11/openreading/releases/tag/v1.6.6-preview.1) 为准，体验较新改动可[从源码构建](README.md#build-from-source)。
 
 ## 主要功能
 
@@ -25,6 +29,8 @@ Open Reading 是以本地为主的阅读与笔记工具，支持 **EPUB、PDF、
 - **阅读数据**：电脑和手机显示本次、单本累计阅读时间；离线时长连接电脑后自动合并，独立于文件下载，重试与重叠时段不重复累计。另有阅读日历、连续天数、全书字数和预计阅读时间。
 - **检索与复习**：整本书搜索、已建立索引的书库全文搜索；笔记和 AI 讨论搜索、标签、到期复习队列、命名书签、带来源链接的 Markdown 导出。手机使用书架、笔记、设置三栏导航，配对和同步集中在设置中。详见[阅读改进](docs/reading-improvements.md)。
 - **书库管理**：封面、搜索、排序、格式筛选、收藏、已读标记；删除时区分移出当前书库和删除原始文件。
+- **MCP 接入**：在 **设置 → MCP 接入** 中连接 Codex、Cursor 等客户端，将 AI 写好的 Markdown / TXT 直接送进书库，后续更新保留旧版本与阅读笔记。[查看接入说明](docs/mcp.md#中文)。
+- **视频解说（首版）**：在阅读器工具栏生成带本地中文旁白、字幕和图解的导览，按章节播放，随时定位原文。生成前可预览发送范围，完成的讲稿缓存在本机。[使用与限制](docs/video-guides.md)。
 
 ## 体验划线提问
 
@@ -45,7 +51,7 @@ AI 是可选功能，需要自行配置模型服务，可能产生服务商费�
 
 macOS / Windows 使用 Electron；Android 使用 Capacitor。iOS 提供源码和模拟器构建，**暂时没有 App Store / TestFlight 安装入口**。桌面预览包尚未商业签名或公证，Android 包用于调试；构建通过不等于已在所有真机完成验证。
 
-安装包按平台区分：Intel Mac 选择 `macOS-x64.dmg`，Apple Silicon Mac 选择 `macOS-arm64.dmg`，Windows（Intel / AMD）选择 `Windows-x64-setup.exe`；同平台也提供 ZIP 包。可从对应的 GitHub Actions 原生构建记录下载，正式发布后的包位于 Releases。
+已发布预览版与新构建的文件名不同，请按[下载对照表](docs/native-clients.md#downloads) 选择。对应 GitHub Actions 的原生构建产物与 Releases 安装包也应分别查看版本和提交。
 
 构建步骤见 [英文 README](README.md#build-from-source) 和 [原生客户端说明](docs/native-clients.md)。推荐先用示例资料体验，并备份自己的书库。
 
@@ -60,3 +66,7 @@ macOS / Windows 使用 Electron；Android 使用 Capacitor。iOS 提供源码和
 安卓扫码依赖包含 Google ML Kit，存在独立条款和指标发送说明；不能把“本地优先”理解为所有 SDK 绝不联网。详见 [合规复核与未闭环事项](docs/compliance-review.md) 和 [素材来源记录](docs/asset-provenance.md)。修正后重新构建的客户端包含 `/licenses/index.html` 离线许可页；旧发布包不会随源码修改自动更新。
 
 文件扩展名、导入方式与格式边界：[书籍格式说明](docs/book-formats.md)。
+
+## 反馈与贡献
+
+欢迎中文或英文[问题反馈](https://github.com/gdpu11/openreading/issues/new?template=bug_report.md)，请注明版本、平台、复现步骤及预期结果，并优先使用原创示例。不要在公开 Issue 上传私人书籍、笔记数据库或密钥；安全问题请按 [安全说明](SECURITY.md#reporting-a-vulnerability) 私下报告。提交小范围修复前可先阅读 [贡献指南](CONTRIBUTING.md)。

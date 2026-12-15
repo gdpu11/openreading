@@ -2,6 +2,24 @@
 
 Open Reading uses Electron on macOS/Windows and Capacitor on Android/iOS. Local reading does not require a cloud account. The computer hosts a library; phones pair over the same LAN.
 
+## Downloads
+
+The published preview is [v1.6.6-preview.1](https://github.com/gdpu11/openreading/releases/tag/v1.6.6-preview.1). Choose its actual asset names below; the naming scheme for new source builds is different. These packages predate newer source features such as desktop OCR, MCP delivery and video guides. Use the release notes for package capabilities, or build the current source using the instructions below.
+
+当前公开预览版的文件名与新源码构建不同，请按下表选择。安装包早于桌面 OCR、MCP 接入和视频解说等源码功能；安装包能力以对应版本说明为准，较新功能需从源码构建。
+
+| Platform / 平台 | Published preview asset / 已发布预览包 |
+| --- | --- |
+| macOS · Apple Silicon | [Open.Reading-1.6.6-arm64.dmg](https://github.com/gdpu11/openreading/releases/download/v1.6.6-preview.1/Open.Reading-1.6.6-arm64.dmg) |
+| macOS · Intel | [Open.Reading-1.6.6.dmg](https://github.com/gdpu11/openreading/releases/download/v1.6.6-preview.1/Open.Reading-1.6.6.dmg) |
+| Windows · Intel / AMD x64 | [Open-Reading-1.6.6-x64-setup.exe](https://github.com/gdpu11/openreading/releases/download/v1.6.6-preview.1/Open-Reading-1.6.6-x64-setup.exe) |
+| Android · debug / 调试版 | [Open-Reading-1.6.6-android-debug.apk](https://github.com/gdpu11/openreading/releases/download/v1.6.6-preview.1/Open-Reading-1.6.6-android-debug.apk) |
+| iOS · simulator only / 仅模拟器 | [Open-Reading-iOS-simulator.zip](https://github.com/gdpu11/openreading/releases/download/v1.6.6-preview.1/Open-Reading-iOS-simulator.zip) |
+
+ZIP alternatives and [SHA256SUMS](https://github.com/gdpu11/openreading/releases/download/v1.6.6-preview.1/SHA256SUMS) are on the same release page. Desktop previews are unsigned and not notarized. Android is a debug build; the iOS ZIP cannot be installed on a physical iPhone. Start with the repository's original [sample EPUB](../fixtures/可靠接口.epub) or [Markdown](../fixtures/幂等性.md) and back up an existing library before updating.
+
+同一版本页提供桌面 ZIP 与 SHA-256 校验文件。桌面预览包未签名或公证，Android 为调试版；iOS ZIP 不能安装到真机。建议先用原创示例体验，更新前备份已有书库。
+
 ## Desktop
 
 ```sh
@@ -14,6 +32,8 @@ npm run desktop:pack:windows
 ```
 
 Build on a compatible host. Each desktop package includes the matching native Go service. Use separate Intel/Apple Silicon packages; there is no universal binary. Signing/notarization is not configured in this preview.
+
+New source builds use these names (the published preview above uses the older names):
 
 | Computer | Installer | Portable archive |
 | --- | --- | --- |
